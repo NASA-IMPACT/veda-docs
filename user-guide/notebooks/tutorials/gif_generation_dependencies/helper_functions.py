@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import time
 from pathlib import Path
 
@@ -193,9 +193,7 @@ def generate_frame(
     if image_format == "png" and overlay is not None:
         raise Exception("Unable to add overlay to png format image")
 
-    datestring = (
-        datetime.datetime.strptime(item["properties"]["start_datetime"], "%Y-%m-%dT%H:%M:%S").date().isoformat()
-    )
+    datestring = dt.datetime.strptime(item["properties"]["start_datetime"], "%Y-%m-%dT%H:%M:%S").date().isoformat()
 
     # prepend datestring in filename so that we can sort the files by alphabetical order
     # when generating the GIF
